@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Clatterworks admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Titan+One&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app">
+<header><h1>Clatterworks admin</h1><nav><a class="btn" href="../">Open the game</a><button id="bGit">Connect GitHub</button><button id="bSound" aria-pressed="true">Sound on</button></nav></header>
+<p id="note" hidden></p>
+<aside id="side">
+ <h2>Levels</h2>
+ <button id="bNew" class="go">New level</button>
+ <div id="levels"></div>
+ <button id="bOrder" class="go" hidden>Publish new order</button>
+</aside>
+<main>
+ <div id="fields"><label>Level name<input id="fName" maxlength="40" autocomplete="off"></label><label>Instructions for the player<input id="fText" maxlength="140" autocomplete="off"></label></div>
+ <div id="preview" hidden><b>Playing as a player.</b> <span id="ltext"></span> <button id="bBack">Back to editing</button></div>
+ <div id="stage"><canvas id="board" tabindex="0" aria-label="Level board. Arrow keys nudge the selected part."></canvas><div id="toast" role="status" hidden></div>
+ <div id="win" hidden><h2 id="wtext">Level solved</h2><button id="bAgain">Watch again</button></div></div>
+ <div id="tools"><button id="run">Run</button><button id="tL">Turn left</button><button id="tR">Turn right</button><button id="tF">Flip</button><button id="tC">Unplug</button><button id="tD">Remove</button><button id="tU">Undo</button><button id="tX">Clear</button><button id="tH">Hint</button></div>
+ <section id="inspect" class="panel"></section>
+ <div id="cols">
+  <section class="panel"><h2>Goals</h2><ul id="goals"></ul><label class="tick"><input type="checkbox" id="fPop"> Players must pop every balloon</label><label>Short goal, shown in the puzzle list<input id="fGoal" maxlength="40" autocomplete="off"></label></section>
+  <section class="panel"><h2>Player's drawer</h2><p id="drawerNote"></p><div id="counts"></div><label>Add a spare or decoy part<select id="fAdd"></select></label></section>
+ </div>
+ <section class="panel" id="ship"><h2>Test and publish</h2><div class="row"><button id="bCheck">Check level</button><button id="bPlay">Play as a player</button><button id="bPublish" class="go">Publish level</button></div><ul id="report"></ul>
+ <div class="row small"><button id="bUp">Move up</button><button id="bDown">Move down</button><button id="bCopy">Duplicate</button><button id="bShare">Copy or paste level</button><button id="bDrop">Discard changes</button><button id="bGone">Remove from game</button></div></section>
+</main>
+<section id="drawer"><h2>All parts</h2><div id="tray"></div><p id="tip"></p></section>
+</div>
+<dialog id="dNew"><h2>New level</h2><p>Start from:</p><div class="stack"><button id="nBlank">An empty board</button><button id="nShop">My Workshop machine</button><button id="nCode">A machine code or level code</button></div><button id="cNew">Cancel</button></dialog>
+<dialog id="dGit"><h2>Connect GitHub</h2><div id="gitForm"><ol><li>On GitHub, open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">new fine-grained token</a>.</li><li>Under Repository access, choose Only select repositories, then <b id="repoName"></b>.</li><li>Under Repository permissions, set Contents to Read and write. Leave the rest alone.</li><li>Generate it and paste it here.</li></ol><label>Token<input id="fToken" type="password" autocomplete="off" spellcheck="false"></label><label class="tick"><input type="checkbox" id="fKeep" checked> Remember it in this browser</label></div><p id="gitMsg" role="status"></p><button id="gitSave" class="go">Connect</button> <button id="gitForget">Forget token</button> <button id="cGit">Close</button></dialog>
+<dialog id="dShare"><h2>Level code</h2><p>Copy this to move a level to another browser, or paste a level code or Workshop machine code to open it as a new draft.</p><textarea id="share" aria-label="Level code" spellcheck="false"></textarea><p id="shareMsg" role="status"></p><button id="shareCopy">Copy</button> <button id="shareLoad" class="go">Open as new draft</button> <button id="cShare">Close</button></dialog>
+<dialog id="dAsk"><h2 id="askHead"></h2><p id="askText"></p><button id="askYes" class="go"></button> <button id="askNo">Cancel</button></dialog>
+<script src="../matter.min.js"></script>
+<script src="../engine.js"></script>
+<script src="admin.js"></script>
+<script src="../game.js"></script>
+</body>
+</html>
